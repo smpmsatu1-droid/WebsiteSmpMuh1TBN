@@ -1,0 +1,280 @@
+/* =========================================================
+   STYLE.CSS - SMP Muhammadiyah 1 Tuban
+   Tema: Hijau (Muhammadiyah), Putih, Emas
+========================================================= */
+
+:root {
+    --hijau-tua: #04482d;
+    --hijau: #0a6b3f;
+    --hijau-muda: #12a150;
+    --emas: #d4af37;
+    --emas-terang: #f0d264;
+    --putih: #ffffff;
+    --abu: #f5f7f6;
+    --teks-gelap: #1a1f1c;
+    --teks-abu: #5c675f;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(4, 72, 45, 0.08);
+    --transisi: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+    --putih: #10241a;
+    --abu: #0b1a12;
+    --teks-gelap: #eef4f0;
+    --teks-abu: #b7c4bc;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    color: var(--teks-gelap);
+    background: var(--putih);
+    overflow-x: hidden;
+    transition: var(--transisi);
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; font-weight: 700; }
+
+a { text-decoration: none; transition: var(--transisi); }
+
+::selection { background: var(--emas); color: var(--hijau-tua); }
+
+/* ============ LOADING SCREEN ============ */
+#loading-screen {
+    position: fixed; inset: 0; z-index: 99999;
+    background: linear-gradient(135deg, var(--hijau-tua), var(--hijau));
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+#loading-screen.hide { opacity: 0; visibility: hidden; }
+#loading-screen img { width: 90px; margin-bottom: 20px; animation: pulse 1.4s infinite ease-in-out; }
+#loading-screen .spinner-border { color: var(--emas); }
+@keyframes pulse { 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.1);} }
+
+/* ============ NAVBAR ============ */
+.navbar-sekolah {
+    background: var(--putih);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    padding: 12px 0;
+    transition: var(--transisi);
+    z-index: 1030;
+}
+.navbar-sekolah.scrolled { padding: 6px 0; box-shadow: 0 4px 25px rgba(0,0,0,0.1); }
+.navbar-brand-sekolah { display: flex; align-items: center; gap: 10px; }
+.navbar-brand-sekolah img { height: 46px; }
+.navbar-brand-sekolah .brand-text { line-height: 1.1; }
+.navbar-brand-sekolah .brand-text strong { display: block; font-size: 15px; color: var(--hijau-tua); }
+.navbar-brand-sekolah .brand-text span { font-size: 11px; color: var(--emas); font-weight: 600; letter-spacing: 0.5px; }
+
+.navbar-sekolah .nav-link {
+    color: var(--teks-gelap) !important;
+    font-weight: 500;
+    margin: 0 6px;
+    position: relative;
+    padding: 8px 4px !important;
+}
+.navbar-sekolah .nav-link::after {
+    content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+    background: var(--emas); transition: var(--transisi);
+}
+.navbar-sekolah .nav-link:hover::after,
+.navbar-sekolah .nav-link.active::after { width: 100%; }
+.navbar-sekolah .nav-link.active { color: var(--hijau) !important; }
+
+.btn-daftar-nav {
+    background: linear-gradient(135deg, var(--emas), var(--emas-terang));
+    color: var(--hijau-tua) !important; font-weight: 700; padding: 8px 22px !important;
+    border-radius: 30px; margin-left: 10px;
+}
+.btn-daftar-nav:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212,175,55,0.4); }
+
+#darkModeToggle { border: none; background: var(--abu); width: 40px; height: 40px; border-radius: 50%; color: var(--hijau); margin-left: 8px; }
+
+/* ============ HERO ============ */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background: linear-gradient(rgba(4,72,45,0.75), rgba(4,72,45,0.85)), url('../images/hero-bg.jpg') center/cover no-repeat;
+    color: var(--putih);
+    overflow: hidden;
+}
+.hero-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(212,175,55,0.25), transparent 50%);
+}
+.hero-logo { width: 110px; margin-bottom: 20px; filter: drop-shadow(0 6px 20px rgba(0,0,0,0.3)); }
+.hero-section h1 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.15; }
+.hero-section .motto { color: var(--emas-terang); font-size: 1.2rem; font-weight: 500; margin: 18px 0 30px; font-style: italic; }
+.hero-btns .btn { padding: 13px 32px; border-radius: 30px; font-weight: 700; margin: 6px; }
+.btn-emas { background: linear-gradient(135deg, var(--emas), var(--emas-terang)); border: none; color: var(--hijau-tua); }
+.btn-emas:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(212,175,55,0.4); color: var(--hijau-tua); }
+.btn-outline-putih { border: 2px solid var(--putih); color: var(--putih); background: transparent; }
+.btn-outline-putih:hover { background: var(--putih); color: var(--hijau-tua); transform: translateY(-3px); }
+
+.scroll-down { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--putih); animation: bounce 2s infinite; font-size: 1.6rem; }
+@keyframes bounce { 0%,20%,50%,80%,100%{transform:translate(-50%,0);} 40%{transform:translate(-50%,-12px);} 60%{transform:translate(-50%,-6px);} }
+
+/* ============ STATISTIK ============ */
+.stats-section { background: var(--hijau-tua); padding: 60px 0; margin-top: -1px; position: relative; }
+.stat-box { text-align: center; color: var(--putih); padding: 20px; }
+.stat-box i { font-size: 2.4rem; color: var(--emas); margin-bottom: 12px; }
+.stat-box h3 { font-size: 2.6rem; font-weight: 800; margin-bottom: 4px; }
+.stat-box p { color: #cfe3d6; margin: 0; font-weight: 500; }
+
+/* ============ SECTION UMUM ============ */
+.section-padding { padding: 90px 0; }
+.section-title { text-align: center; margin-bottom: 55px; }
+.section-title .badge-label {
+    display: inline-block; background: rgba(18,161,80,0.1); color: var(--hijau);
+    padding: 6px 18px; border-radius: 20px; font-weight: 600; font-size: 13px; margin-bottom: 14px; letter-spacing: 1px; text-transform: uppercase;
+}
+.section-title h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--teks-gelap); }
+.section-title p { color: var(--teks-abu); max-width: 620px; margin: 12px auto 0; }
+.title-underline { width: 70px; height: 4px; background: linear-gradient(90deg, var(--hijau), var(--emas)); margin: 16px auto 0; border-radius: 4px; }
+
+/* ============ CARD UMUM ============ */
+.card-custom {
+    background: var(--putih); border-radius: var(--radius); box-shadow: var(--shadow);
+    border: 1px solid rgba(0,0,0,0.04); overflow: hidden; height: 100%; transition: var(--transisi);
+}
+.card-custom:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(4,72,45,0.15); }
+
+/* Berita */
+.card-berita img { height: 200px; object-fit: cover; width: 100%; }
+.card-berita .body { padding: 22px; }
+.card-berita .meta { font-size: 12.5px; color: var(--teks-abu); margin-bottom: 10px; }
+.card-berita .meta i { color: var(--emas); margin-right: 4px; }
+.card-berita h5 { font-size: 17px; margin-bottom: 10px; }
+.card-berita h5 a { color: var(--teks-gelap); }
+.card-berita h5 a:hover { color: var(--hijau); }
+.card-berita p { color: var(--teks-abu); font-size: 14px; }
+.badge-kategori { background: var(--hijau); color:#fff; font-size: 11px; padding: 4px 10px; border-radius: 20px; }
+
+/* Guru */
+.card-guru { text-align: center; padding: 25px 18px; }
+.card-guru .foto-wrap { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 16px; overflow: hidden; border: 4px solid var(--emas); }
+.card-guru .foto-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.card-guru h5 { font-size: 16px; margin-bottom: 4px; }
+.card-guru .mapel { color: var(--hijau); font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.card-guru .pendidikan { color: var(--teks-abu); font-size: 12.5px; }
+
+/* Ekskul */
+.card-ekskul { padding: 32px 24px; text-align: center; }
+.card-ekskul .icon-box {
+    width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 20px;
+    background: linear-gradient(135deg, var(--hijau), var(--hijau-muda));
+    display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.8rem;
+}
+.card-ekskul:hover .icon-box { background: linear-gradient(135deg, var(--emas), var(--emas-terang)); color: var(--hijau-tua); }
+
+/* Prestasi */
+.card-prestasi { padding: 24px; display: flex; gap: 16px; align-items: flex-start; }
+.card-prestasi .icon-medali { font-size: 2rem; color: var(--emas); flex-shrink: 0; }
+.badge-tingkat { background: var(--emas); color: var(--hijau-tua); font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 20px; }
+
+/* Fasilitas / Profil list */
+.list-check li { padding: 8px 0; display: flex; gap: 10px; align-items: flex-start; }
+.list-check li i { color: var(--hijau); margin-top: 4px; }
+
+/* Timeline sejarah */
+.timeline-item { border-left: 3px solid var(--emas); padding-left: 24px; padding-bottom: 30px; position: relative; }
+.timeline-item::before { content: ''; position: absolute; left: -9px; top: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--hijau); border: 3px solid var(--emas); }
+
+/* ============ GALERI ============ */
+.galeri-item { position: relative; overflow: hidden; border-radius: var(--radius); cursor: pointer; margin-bottom: 24px; }
+.galeri-item img { width: 100%; height: 240px; object-fit: cover; transition: 0.4s; }
+.galeri-item:hover img { transform: scale(1.1); }
+.galeri-item .overlay {
+    position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4,72,45,0.85), transparent 60%);
+    display: flex; align-items: flex-end; padding: 16px; opacity: 0; transition: 0.3s; color: #fff; font-weight: 600;
+}
+.galeri-item:hover .overlay { opacity: 1; }
+.galeri-filter .btn { border-radius: 30px; margin: 4px; font-weight: 600; }
+
+/* ============ PPDB FORM ============ */
+.ppdb-wrap { background: var(--abu); border-radius: 20px; padding: 40px; }
+.form-label { font-weight: 600; font-size: 14px; }
+.form-control, .form-select {
+    border-radius: 10px; padding: 11px 14px; border: 1.5px solid #e2e8e4; background: var(--putih); color: var(--teks-gelap);
+}
+.form-control:focus, .form-select:focus { border-color: var(--hijau); box-shadow: 0 0 0 3px rgba(18,161,80,0.15); }
+.step-indicator { display: flex; justify-content: space-between; margin-bottom: 40px; }
+.step-indicator .step { flex: 1; text-align: center; position: relative; }
+.step-indicator .step .num {
+    width: 36px; height: 36px; border-radius: 50%; background: #e2e8e4; color: var(--teks-abu);
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-weight: 700;
+}
+.step-indicator .step.active .num { background: var(--hijau); color: #fff; }
+
+/* ============ FOOTER ============ */
+footer.footer-sekolah { background: var(--hijau-tua); color: #cfe3d6; padding: 70px 0 0; }
+footer.footer-sekolah h5 { color: #fff; margin-bottom: 20px; font-weight: 700; }
+footer.footer-sekolah a { color: #cfe3d6; }
+footer.footer-sekolah a:hover { color: var(--emas); }
+footer.footer-sekolah .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+footer.footer-sekolah .footer-brand img { height: 50px; }
+footer.footer-sekolah ul { list-style: none; padding: 0; }
+footer.footer-sekolah ul li { padding: 6px 0; }
+footer.footer-sekolah ul li i { color: var(--emas); margin-right: 8px; width: 16px; }
+.social-icons a {
+    width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.1);
+    display: inline-flex; align-items: center; justify-content: center; margin-right: 8px;
+}
+.social-icons a:hover { background: var(--emas); color: var(--hijau-tua); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 50px; padding: 20px 0; text-align: center; font-size: 13.5px; }
+
+/* ============ BACK TO TOP ============ */
+#backToTop {
+    position: fixed; bottom: 26px; right: 26px; width: 46px; height: 46px; border-radius: 50%;
+    background: var(--hijau); color: #fff; border: none; display: none; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(4,72,45,0.35); z-index: 1000; font-size: 1.1rem;
+}
+#backToTop:hover { background: var(--emas); color: var(--hijau-tua); }
+
+/* WhatsApp Float */
+#waFloat {
+    position: fixed; bottom: 26px; left: 26px; width: 54px; height: 54px; border-radius: 50%;
+    background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; z-index: 1000; box-shadow: 0 8px 20px rgba(37,211,102,0.4);
+    animation: pulse 2s infinite;
+}
+
+/* ============ BREADCRUMB / PAGE HEADER ============ */
+.page-header {
+    background: linear-gradient(rgba(4,72,45,0.9), rgba(4,72,45,0.9)), url('../images/pattern-header.jpg') center/cover;
+    padding: 130px 0 50px; color: #fff; text-align: center;
+}
+.page-header h1 { font-weight: 800; }
+.breadcrumb-nav .breadcrumb-item, .breadcrumb-nav .breadcrumb-item a { color: #cfe3d6 !important; font-weight: 500; }
+.breadcrumb-nav .breadcrumb-item.active { color: var(--emas) !important; }
+.breadcrumb-nav .breadcrumb-item + .breadcrumb-item::before { color: #cfe3d6; }
+
+/* ============ SEARCH & PAGINATION ============ */
+.search-box { position: relative; max-width: 420px; margin: 0 auto 40px; }
+.search-box input { padding-right: 46px; border-radius: 30px; }
+.search-box button { position: absolute; right: 4px; top: 4px; bottom: 4px; border: none; background: var(--hijau); color: #fff; width: 40px; border-radius: 50%; }
+.pagination .page-link { border: none; margin: 0 4px; border-radius: 8px !important; color: var(--hijau); font-weight: 600; }
+.pagination .page-item.active .page-link { background: var(--hijau); }
+
+/* ============ UTIL ============ */
+.text-hijau { color: var(--hijau) !important; }
+.text-emas { color: var(--emas) !important; }
+.bg-hijau { background: var(--hijau) !important; }
+.bg-abu-section { background: var(--abu); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 991.98px) {
+    .navbar-sekolah .navbar-nav { padding: 16px 0; }
+    .hero-section { min-height: 90vh; text-align: center; }
+    .stat-box { margin-bottom: 20px; }
+}
+@media (max-width: 767.98px) {
+    .section-padding { padding: 60px 0; }
+    .page-header { padding: 110px 0 40px; }
+    .ppdb-wrap { padding: 22px; }
+    #waFloat, #backToTop { width: 46px; height: 46px; font-size: 1.3rem; }
+}

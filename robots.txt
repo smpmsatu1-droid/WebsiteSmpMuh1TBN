@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /database/
+Disallow: /assets/uploads/ppdb/
+
+Sitemap: https://www.smpmuh1tuban.sch.id/sitemap.xml

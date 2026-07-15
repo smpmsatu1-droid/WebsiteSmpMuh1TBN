@@ -1,0 +1,76 @@
+/* ============ ADMIN PANEL STYLE ============ */
+:root {
+    --hijau-tua: #04482d;
+    --hijau: #0a6b3f;
+    --emas: #d4af37;
+    --emas-terang: #f0d264;
+    --abu: #f4f6f5;
+}
+* { box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background: var(--abu); margin: 0; }
+
+.admin-wrapper { display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+.admin-sidebar {
+    width: 260px; background: linear-gradient(180deg, var(--hijau-tua), #063a24);
+    color: #fff; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    transition: margin-left 0.3s ease; z-index: 1000;
+}
+.sidebar-brand { display: flex; align-items: center; gap: 12px; padding: 22px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sidebar-brand img { width: 42px; }
+.sidebar-brand strong { display: block; font-size: 14px; }
+.sidebar-brand small { color: var(--emas-terang); font-size: 11px; }
+.sidebar-nav { padding: 14px 12px; display: flex; flex-direction: column; }
+.sidebar-nav a {
+    color: #cfe3d6; text-decoration: none; padding: 11px 14px; border-radius: 10px; font-size: 14px; font-weight: 500;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 3px; transition: 0.2s;
+}
+.sidebar-nav a i { width: 18px; text-align: center; }
+.sidebar-nav a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.sidebar-nav a.active { background: var(--emas); color: var(--hijau-tua); font-weight: 700; }
+.sidebar-nav hr { margin: 10px 0; }
+
+/* MAIN */
+.admin-main { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; }
+.admin-topbar {
+    background: #fff; padding: 16px 26px; display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 900;
+}
+.btn-toggle { border: none; background: var(--abu); width: 40px; height: 40px; border-radius: 8px; display: none; }
+.admin-user { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--hijau-tua); }
+.admin-user i { font-size: 1.6rem; color: var(--hijau); }
+.admin-content { padding: 26px; flex-grow: 1; }
+.admin-footer { text-align: center; padding: 16px; font-size: 12.5px; color: #8a978f; }
+
+/* CARDS */
+.stat-card {
+    background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    display: flex; align-items: center; gap: 16px; height: 100%;
+}
+.stat-card .icon { width: 54px; height: 54px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #fff; flex-shrink:0; }
+.stat-card h3 { margin: 0; font-size: 1.7rem; font-weight: 800; color: var(--hijau-tua); }
+.stat-card p { margin: 0; color: #8a978f; font-size: 13px; font-weight: 500; }
+
+.panel { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); }
+.panel-title { font-weight: 700; color: var(--hijau-tua); margin-bottom: 18px; font-size: 16px; }
+
+table.table thead { background: var(--hijau-tua); color: #fff; }
+table.table thead th { border: none; font-size: 13px; font-weight: 600; padding: 12px 14px; }
+table.table tbody td { vertical-align: middle; font-size: 13.5px; padding: 12px 14px; }
+table.table img.thumb { width: 46px; height: 46px; object-fit: cover; border-radius: 8px; }
+
+.btn-emas-admin { background: linear-gradient(135deg, var(--emas), var(--emas-terang)); border: none; color: var(--hijau-tua); font-weight: 700; }
+.btn-emas-admin:hover { opacity: 0.9; color: var(--hijau-tua); }
+.btn-hijau-admin { background: var(--hijau); border: none; color: #fff; font-weight: 600; }
+.btn-hijau-admin:hover { background: var(--hijau-tua); color: #fff; }
+
+.badge-status-aktif { background: #12a150; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 11px; }
+.badge-status-nonaktif { background: #a5a5a5; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 11px; }
+.badge-status-pending { background: #f0ad4e; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 11px; }
+
+@media (max-width: 991.98px) {
+    .admin-sidebar { position: fixed; left: 0; margin-left: -260px; }
+    .admin-sidebar.show { margin-left: 0; }
+    .btn-toggle { display: block; }
+}
